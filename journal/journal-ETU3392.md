@@ -39,13 +39,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Relectures croisées
 
-À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
+Travail en solo : je relis mon propre code à la fin de chaque niveau et je note une remarque.
 
-| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+| Niveau | Hash relu | Remarque faite à moi-même | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `HASH1` | Le refus « Bungalow indisponible » est le même pour une réservation et pour une fermeture : on ne dit pas laquelle bloque. Acceptable pour le TP. | Aucune modification |
+| 2 | `d140b7b` | Le nombre de nuits est transmis en texte à la vue, sinon la page l'affiche en ariary (« 3 Ar »). | Aucune modification |
+| 3 | `30c19a5` | L'annulation n'utilise pas BEGIN IMMEDIATE : elle est protégée par la condition `statut = 'CONFIRMEE'` dans l'UPDATE et le contrôle de `rowCount()`. | Aucune modification |
 
 ## Étiquettes de fin de niveau posées par moi
 
