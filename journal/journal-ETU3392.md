@@ -29,6 +29,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12 13h15 | 2 | Saisons (R5) | `f638dfd` | | |
 | 9 | 18/12 14h15| 2 | Calcul du devis : prix, remises, taxe, acompte (R5 à R12) | `8760774` | Exemples A à H : tous OK (tests-niveau2.php) | |
 | 10 | 18/12 14h30| 2 | Séjour minimal (R7) et affichage du devis |  `850074e` | 3 cas de séjour minimal OK | |
+| 11 | 18/12 15h50| 3 | Annulation (R13, R14) | `3a87d42` | | |
+| 12 | 18/12 16h00| 3 | Table de décision de l'annulation | `1144df2` | | |
+| 13 | 18/12 16h15| 3 | Réservation protégée par transaction (R15) | `bbeeb01` | | |
+| 14 | 18/12 16h20 | 3 | Routes POST /reserver et POST /annuler | `6e2707e` | Testé dans la page | |
+| 15 | 18/12 16h30 | 3 | Preuve de concurrence (concurrence.php) | `9825ffc` | | |
+| 16 | 18/12 16h37| 3 | Captures de la réservation et de l'annulation | `87d8b3d` | | |
+
 
 ## Relectures croisées
 
