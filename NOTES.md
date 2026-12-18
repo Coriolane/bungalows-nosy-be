@@ -21,11 +21,11 @@
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | R2 | Arrivée le jour d'un départ (Ylang 16 → 18 janvier) | Accepté, comparaison avec `<` strict | à compléter après les tests |
-| 2 | R2 | Départ le jour du début d'une fermeture (Vanille 27 février → 1er mars) | Accepté | à compléter après les tests |
-| 3 | R3 | 2 adultes et 4 enfants dans Vanille (4 places pile) | Accepté | à compléter après les tests |
-| 4 | R1 | 30 février | Seul le refus « Date invalide » s'affiche | à compléter après les tests (`curl.exe`) |
-| 5 | R4 | 0 adulte et 1 enfant | Refus : au moins un adulte | à compléter après les tests |
+| 1 | R2 | Arrivée le jour d'un départ (Ylang 16 → 18 janvier) | Accepté, comparaison avec `<` strict | `tests-niveau1.php`, cas « Arrivée le jour d'un départ » |
+| 2 | R2 | Départ le jour du début d'une fermeture (Vanille 27 février → 1er mars) | Accepté | `tests-niveau1.php`, cas « Départ le jour de la fermeture » |
+| 3 | R3 | 2 adultes et 4 enfants dans Vanille (4 places pile) | Accepté | `tests-niveau1.php`, cas « Vanille 2+4 » |
+| 4 | R1 | 30 février | Seul le refus « Date invalide » s'affiche | `tests-niveau1.php`, cas « Date invalide » |
+| 5 | R4 | 0 adulte et 1 enfant | Refus : au moins un adulte | `tests-niveau1.php`, cas « Vanille 0 adulte » |
 
 ## Table de décision de l'annulation
 
