@@ -5,7 +5,7 @@ namespace Bungalows;
 
 use PDO;
 
-/** Enchaîne les contrôles d'une demande de séjour et renvoie la liste des refus. */
+//manao controle d'une demande de séjour et renvoie la liste des refus
 final class Controle
 {
     /** @return string[] */
@@ -20,7 +20,7 @@ final class Controle
             return $erreurs;
         }
 
-        // Niveau 2 : le contrôle du séjour minimal (R7) viendra ici.
+        //Niveau 2 : control de séjour minimal (R7) viendra ici
 
         $disponibilite = new Disponibilite($db);
         if (!$disponibilite->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
