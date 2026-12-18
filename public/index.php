@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Tarif;
+use Bungalows\Annulation;
+use Bungalows\Reservations;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -60,7 +62,7 @@ Flight::route('POST /devis', function () {
     $jour = jourDuFormulaire();
 
     $erreurs = Controle::erreurs($db, $demande, $jour);
-    $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
+   $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => $erreurs === []];
 
     if ($erreurs === []) {
         $bungalow = Controle::bungalow($db, $demande['id_bungalow']);
