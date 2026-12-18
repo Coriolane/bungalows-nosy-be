@@ -74,8 +74,48 @@ Flight::route('POST /devis', function () {
     page(['saisie' => $demande, 'resultat' => $resultat]);
 });
 
-// À AJOUTER PLUS TARD :
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+
+    try {
+        $reponse = Reservations::reserver(Base::ouvrir(), $demande, jourDuFormulaire());
+    } catch (PDOException $e) {
+        page(['saisie' => $demande, 'message' => [
+            'type' => 'erreur',
+            'texte' => 'Réservation impossible pour le moment, réessayez dans un instant.',
+        ]]);
+        return;
+    }
+
+    if ($reponse['erreurs'] !== []) {
+        page(['saisie' => $demande, 'resultat' => [
+            'erreurs' => $reponse['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false,
+        ]]);
+        return;
+    }
+
+    $acompte = number_format($reponse['devis']['acompte'], 0, ',', ' ');
+    page(['message' => [
+        'type' => 'ok',
+        'texte' => 'Réservation n° ' . $reponse['id'] . ' enregistrée. Acompte versé : ' . $acompte . ' Ar.',
+    ]]);
+});
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $reponse = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+
+    if ($reponse['erreurs'] !== []) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $reponse['erreurs'])]]);
+        return;
+    }
+
+    $ar = fn (int $n): string => number_format($n, 0, ',', ' ') . ' Ar';
+    page(['message' => [
+        'type' => 'ok',
+        'texte' => 'Réservation n° ' . $id . ' annulée. Pénalité : ' . $ar($reponse['penalite'])
+            . ', remboursement : ' . $ar($reponse['remboursement'])
+            . ', reste dû : ' . $ar($reponse['reste_du']) . '.',
+    ]]);
+});
 
 Flight::start();
