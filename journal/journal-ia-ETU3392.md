@@ -18,10 +18,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h30 | Claude | Guide de mise en place : clonage, copie du projet, journaux | Gardée | Chemins adaptés à `C:\S5\Web` | Dépôt poussé, `git status` propre | `1420a7f`, `7348507` |
+| 2 | 12h17 | Claude | Condition de chevauchement et code du niveau 1 (Validation, Disponibilité, Controle, route) | Gardée | | Ylang 2 / 1 testé dans la page, autres cas à compléter | `2abc374`, `fd48cb2`, `dc3a321` |
+| 3 | 12h41 | Claude | Texte des réponses aux questions 1 et 2 et des cas limites dans NOTES.md | Gardée | | Relecture |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

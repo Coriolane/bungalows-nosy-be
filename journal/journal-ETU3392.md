@@ -17,10 +17,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 18/12 11h30 | 0 | Mise en place du projet et du dépôt | `1420a7f` | Dépôt public visible sur GitHub | Clone vide, puis copie du projet de départ |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 11h30 | 0 | Mise en place du projet et du dépôt | `1420a7f` | Page d'accueil affichée | Clone vide, puis copie du projet de départ |
+| 2 | 18/12 12h00 | 0 | Ajout des journaux et des notes | `7348507` | | |
+| 3 | 18/12 12h15 | 1 | Validation de la demande (R1, R3, R4) | `2abc374` | Ylang 2 / 1 : refus capacité | |
+| 4 | 18/12 12h 30| 1 | Contrôle de disponibilité (R2) | `fd48cb2` | | |
+| 5 | 18/12 12h41 | 1 | Classe Controle et route POST /devis | `dc3a321` | Ylang 2 / 1 affiché dans la page | |
+| 6 | 18/12 12h47| 1 | Capture d'un refus | `9b73585` | | |
 
 ## Relectures croisées
 
