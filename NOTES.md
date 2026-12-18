@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Coriolane ZAFISON et  N/A (travail en solo)
+**Groupe / classe :** P18A
 
 ## Répartition du travail
 
