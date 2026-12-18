@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -54,19 +55,21 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', function () {
+    $db = Base::ouvrir();
     $demande = demande();
-    $erreurs = Controle::erreurs(Base::ouvrir(), $demande, jourDuFormulaire());
+    $jour = jourDuFormulaire();
 
-    page([
-        'saisie' => $demande,
-        'resultat' => [
-            'erreurs' => $erreurs,
-            'lignes' => [],
-            'detail' => [],
-            'reservable' => false, // passera à true quand /reserver existera (niveau 3)
-        ],
-        'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable.'] : null,
-    ]);
+    $erreurs = Controle::erreurs($db, $demande, $jour);
+    $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
+
+    if ($erreurs === []) {
+        $bungalow = Controle::bungalow($db, $demande['id_bungalow']);
+        $devis = Tarif::calculer($db, $bungalow, $demande, $jour);
+        $resultat['lignes'] = $devis['lignes'];
+        $resultat['detail'] = $devis['detail'];
+    }
+
+    page(['saisie' => $demande, 'resultat' => $resultat]);
 });
 
 // À AJOUTER PLUS TARD :

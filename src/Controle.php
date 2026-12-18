@@ -5,23 +5,35 @@ namespace Bungalows;
 
 use PDO;
 
-//manao controle d'une demande de séjour et renvoie la liste des refus
+// Enchaine les controles d'une demande de séjour et renvoie la liste des refus
 final class Controle
 {
+    public static function bungalow(PDO $db, int $id): ?array
+    {
+        $requete = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $requete->execute([$id]);
+
+        return $requete->fetch() ?: null;
+    }
+
     /** @return string[] */
     public static function erreurs(PDO $db, array $demande, string $jour): array
     {
-        $requete = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
-        $requete->execute([$demande['id_bungalow']]);
-        $bungalow = $requete->fetch() ?: null;
+        $bungalow = self::bungalow($db, $demande['id_bungalow']);
 
         $erreurs = Validation::verifier($demande, $bungalow, $jour);
         if ($erreurs !== []) {
             return $erreurs;
         }
 
-        //Niveau 2 : control de séjour minimal (R7) viendra ici
+        // R7 : séjour minimal
+        $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+        $minimum = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = "Séjour minimal de $minimum nuits pour ces dates.";
+        }
 
+        // R2 : disponibilité (les deux refus peuvent s'afficher ensemble)
         $disponibilite = new Disponibilite($db);
         if (!$disponibilite->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
             $erreurs[] = 'Bungalow indisponible : déjà réservé ou fermé sur ces dates.';
