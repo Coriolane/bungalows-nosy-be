@@ -26,6 +26,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 12h41 | 1 | Classe Controle et route POST /devis | `dc3a321` | Ylang 2 / 1 affiché dans la page | |
 | 6 | 18/12 12h47 | 1 | Capture d'un refus | `9b73585` | Capture de « Capacité dépassée » | |
 | 7 | 18/12 13h00 | 1 | Script de tests du niveau 1 et notes | | 15 essais du niveau 1 : tous OK (tests-niveau1.php) | |
+| 8 | 18/12 13h15 | 2 | Saisons (R5) | `f638dfd` | | |
+| 9 | 18/12 14h15| 2 | Calcul du devis : prix, remises, taxe, acompte (R5 à R12) | `8760774` | Exemples A à H : tous OK (tests-niveau2.php) | |
+| 10 | 18/12 14h30| 2 | Séjour minimal (R7) et affichage du devis |  `850074e` | 3 cas de séjour minimal OK | |
 
 ## Relectures croisées
 
